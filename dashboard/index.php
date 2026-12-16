@@ -1,5 +1,5 @@
 <?php
-include '../config/db_config.php';
+require_once __DIR__ . '/../config/db_config.php';
 
 $today = date('Y-m-d');
 $current_month = date('n');
@@ -30,11 +30,7 @@ $partial_students = $partial_students['total'];
 
 $recent_students = mysqli_query($conn,"SELECT sformNo, student_name, stu_class, admission_date FROM students WHERE deleted_at=0 ORDER BY sformNO DESC LIMIT 5");
 $late_fees = mysqli_query($conn,"SELECT p.id,p.student_id,p.fee_month,p.fee_year,p.amount,p.payable_amount,p.discount_amount,s.student_name,s.sformNo,s.stu_class,COALESCE(SUM(fp.amount),0) AS paid_amount,(p.payable_amount-COALESCE(SUM(fp.amount),0)) AS remaining FROM fee_payables p INNER JOIN students s ON s.id=p.student_id LEFT JOIN fee_payments fp ON fp.fee_payable_id=p.id AND fp.deleted_at IS NULL WHERE p.deleted_at IS NULL GROUP BY p.id,p.student_id,p.fee_month,p.fee_year,p.amount,p.payable_amount,p.discount_amount,s.student_name,s.sformNo,s.stu_class HAVING remaining > 0 ORDER BY p.fee_year ASC,p.fee_month ASC LIMIT 5");
-?>
 
-
-
-<?php
 session_start();
 
 if (!isset($_SESSION['user_id'])) { 
@@ -163,9 +159,9 @@ if (!isset($_SESSION['user_id'])) {
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
   <!--begin::App Wrapper-->
   <div class="app-wrapper">
-     <?php include '../layout/sidebar.php'; ?>
+     <?php include __DIR__ . '/../layout/sidebar.php'; ?>
     <div class="layout-page">
-      <?php include '../layout/header.php'; ?>
+      <?php include __DIR__ . '/../layout/header.php'; ?>
 
 <div class="content-wrapper">
   <main class="app-main">
@@ -412,7 +408,7 @@ if(mysqli_num_rows($late_fees) > 0){
 
 
 
-     <?php include '../layout/footer.php'; ?>
+     <?php include __DIR__ . '/../layout/footer.php'; ?>
 
      
 
