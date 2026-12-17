@@ -253,6 +253,10 @@ $result = mysqli_query($conn, $sql);
                                                                 class="btn btn-sm btn-outline-success me-1" title="Assign Class & Subject">
                                                                 <i class="bi bi-person-plus"></i>
                                                             </a>
+                                                            <a href="salary.php?teacher_id=<?php echo (int) $row['id']; ?>"
+                                                               class="btn btn-sm btn-outline-warning me-1" title="Pay salary or issue an advance">
+                                                                <i class="bi bi-cash-coin"></i>
+                                                            </a>
                                                             <a
                                                                 href="#"
                                                                 class="btn btn-sm btn-outline-danger"

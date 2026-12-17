@@ -3,7 +3,8 @@ $current_module = basename(dirname($_SERVER['PHP_SELF']));
 
 $is_dashboard = ($current_module == 'dashboard');
 $is_students = ($current_module == 'student');
-$is_teachers = ($current_module == 'teachers');
+$is_teachers = ($current_module == 'teachers' && basename($_SERVER['PHP_SELF']) !== 'salary.php');
+$is_teacher_salaries = ($current_module == 'teachers' && basename($_SERVER['PHP_SELF']) === 'salary.php');
 $is_fees = ($current_module == 'fees');
 $is_attendance = ($current_module == 'attendance');
 $is_accounts = ($current_module == 'accounts');
@@ -57,6 +58,14 @@ $is_accounts = ($current_module == 'accounts');
                        class="nav-link <?= $is_teachers ? 'active' : '' ?>">
                         <i class="nav-icon bi bi-person-video3"></i>
                         <p>Manage Teachers</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="../teachers/salary.php"
+                       class="nav-link <?= $is_teacher_salaries ? 'active' : '' ?>">
+                        <i class="nav-icon bi bi-cash-coin"></i>
+                        <p>Teacher Salaries</p>
                     </a>
                 </li>
 

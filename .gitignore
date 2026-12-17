@@ -12,6 +12,7 @@
 
 # Local database backups
 *.sql
+!config/teacher_salary_schema.sql
 *.sql.zip
 *.sqlite
 *.db
